@@ -1,0 +1,349 @@
+/* EARNHUB UPDATED DESIGN */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #5e0707;
+  --green-light: #6914e1;
+  --bg: #f1f5f9;
+  --border: #dbe3e8;
+  --muted: #64748b;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #1e293b;
+}
+
+header {
+  background: linear-gradient(135deg, #064e3b, #059669);
+  color: white;
+  text-align: center;
+  padding: 24px 15px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+/* GENERAL PANELS */
+
+.panel {
+  background: white;
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #0f172a12;
+  border-left: 6px solid #64748b;
+}
+
+.panel h2,
+.panel h3 {
+  margin-top: 0;
+}
+
+/* LOGIN */
+
+#authSection {
+  border-left-color: #eb2525;
+  background: #f9efff;
+}
+
+#authSection h2 {
+  color: #1d4ed8;
+}
+
+/* INPUTS */
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #d6e1cb;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #60a5fa;
+  border-color: #2563eb;
+}
+
+/* BUTTONS */
+
+button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #059669;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary {
+  background: #475569;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.auth-tabs,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.auth-tabs button,
+nav button {
+  flex: 1;
+  min-width: 110px;
+}
+
+/* DASHBOARD */
+
+#dashboardView {
+  background: #fff3fe;
+  border-left-color: #ed3a3a;
+}
+
+#dashboardView h3 {
+  color: #d94028;
+}
+
+.balance {
+  color: #047857;
+  font-size: 30px;
+}
+
+/* TASKS */
+
+#tasksView {
+  background: #eff6ff;
+  border-left-color: #2563eb;
+}
+
+#tasksView h3 {
+  color: #1d4ed8;
+}
+
+/* LEVELS */
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.level-card,
+.task-card,
+.record-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.level-card h4 {
+  color: var(--green);
+  margin: 0 0 10px;
+}
+
+.level-status {
+  display: block;
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* TASK CARDS */
+
+.task-card {
+  border-color: #bfdbfe;
+  border-left: 4px solid #3b82f6;
+}
+
+.task-card h4 {
+  margin: 0 0 8px;
+  color: #1d4ed8;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.pill {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* QUIZ */
+
+.quiz-panel,
+.result-panel {
+  background: white;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.question-card {
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  padding: 14px;
+  margin: 14px 0;
+  background: #fbfdff;
+}
+
+.question-card legend {
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: normal;
+  margin: 11px 0;
+  cursor: pointer;
+}
+
+.option-label input {
+  width: auto;
+  margin: 2px 0 0;
+}
+
+/* TASK HISTORY */
+
+#submissionsView {
+  background: #fff7ed;
+  border-left-color: #ea580c;
+}
+
+#submissionsView h3 {
+  color: #c2410c;
+}
+
+/* POINTS */
+
+#earningsView {
+  background: #ecfdf5;
+  border-left-color: #966f05;
+}
+
+#earningsView h3,
+#earningsTotal {
+  color: #047857;
+}
+
+/* REWARDS INFORMATION */
+
+#withdrawView {
+  background: #fdf2f8;
+  border-left-color: #db2730;
+}
+
+#withdrawView h3 {
+  color: #be185d;
+}
+
+/* MESSAGES */
+
+.message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.success-text {
+  color: #047857;
+  font-weight: bold;
+}
+
+.error-text {
+  color: #b91c1c;
+}
+
+/* MOBILE DISPLAY */
+
+@media (max-width: 650px) {
+  main {
+    margin: 10px auto;
+    padding: 10px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  nav button,
+  .auth-tabs button {
+    min-width: 42%;
+  }
+}
+
+@media (max-width: 380px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+}

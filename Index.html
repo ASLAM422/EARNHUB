@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EarnHub</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --green: #075e3b;
+      --green-light: #087443;
+      --bg: #f4f7fb;
+      --border: #dbe3e8;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: #222;
+    }
+
+    header {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 18px;
+    }
+
+    header h1 { margin: 0 0 6px; }
+
+    main {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 15px;
+    }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 14px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 12px 14px;
+      border: none;
+      border-radius: 7px;
+      background: var(--green-light);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    button:hover { opacity: .92; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .secondary { background: #334155; }
+    .hidden { display: none !important; }
+
+    nav, .auth-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    nav button, .auth-tabs button {
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .message {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .level-card, .task-card, .record-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      overflow-wrap: anywhere;
+    }
+
+    .level-card h4 {
+      color: var(--green);
+      margin-top: 0;
+    }
+
+    .level-card p { margin: 8px 0; }
+
+    .level-card .level-status {
+      display: block;
+      margin: 12px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .level-card button { width: 100%; }
+    .muted { color: var(--muted); }
+    .balance { color: var(--green); }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 10px auto;
+        padding: 10px;
+      }
+
+      .panel { padding: 16px; }
+
+      .levels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>EarnHub</h1>
+    <p>Complete tasks. Submit proof. Earn rewards.</p>
+  </header>
+
+  <main>
+    <section id="authSection" class="panel">
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle">Log in to continue to your dashboard.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="loginTab">Log In</button>
+        <button type="button" id="registerTab" class="secondary">Register</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameGroup" class="hidden">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            name="fullName"
+            autocomplete="name"
+            placeholder="Enter your full name"
+3          >
+        </div>
+
+        <label for="phone">Phone Number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="+254712345678"
+          autocomplete="tel"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          minlength="8"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="authSubmit">Log In</button>
+
+        <p
+          id="authMessage"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="panel">
+        <h2>Welcome, <span id="welcomeName">Member</span></h2>
+        <p id="navUser" class="muted"></p>
+
+        <nav>
+          <button type="button" id="dashboardBtn">Dashboard</button>
+          <button type="button" id="tasksBtn">Tasks</button>
+          <button type="button" id="submissionsBtn">Submissions</button>
+          <button type="button" id="earningsBtn">Earnings</button>
+          <button type="button" id="withdrawBtn">Withdraw</button>
+          <button type="button" id="logoutBtn" class="secondary">Log Out</button>
+        </nav>
+      </div>
+
+      <section id="dashboardView" class="panel">
+        <h3>Account Overview</h3>
+        <p>Available Balance</p>
+        <h2 class="balance">KSh <span id="balance">0.00</span></h2>
+
+        <p id="dashboardMessage" class="message" role="status"></p>
+
+        <button type="button" id="refreshBtn">Refresh Dashboard</button>
+      </section>
+
+      <section id="tasksView" class="panel hidden">
+        <h3>EarnHub Task Levels</h3>
+
+        <div class="levels-grid">
+          <article class="level-card">
+            <h4>Level 1</h4>
+            <p>Free</p>
+            <span id="level1Status" class="level-status">Checking access…</span>
+            <button type="button" disabled>Free level</button>
+          </article>
+
+          <article class="level-card">
+            <h4>Level 2</h4>
+            <p>KSh 20</p>
+            <span id="level2Status" class="level-status">Locked</span>
+            <button type="button" data-unlock-level="2">Unlock Level 2</button>
+          </article>
+
+          <article class="level-card">
+            <h4>Level 3</h4>
+            <p>KSh 20</p>
+            <span id="level3Status" class="level-status">Locked</span>
+            <button type="button" data-unlock-level="3">Unlock Level 3</button>
+          </article>
+
+          <article class="level-card">
+            <h4>Level 4</h4>
+            <p>KSh 20</p>
+            <span id="level4Status" class="level-status">Locked</span>
+            <button type="button" data-unlock-level="4">Unlock Level 4</button>
+          </article>
+
+          <article class="level-card">
+            <h4>Level 5</h4>
+            <p>KSh 20</p>
+            <span id="level5Status" class="level-status">Locked</span>
+            <button type="button" data-unlock-level="5">Unlock Level 5</button>
+          </article>
+
+          <article class="level-card">
+            <h4>Level 6</h4>
+            <p>KSh 20</p>
+            <span id="level6Status" class="level-status">Locked</span>
+            <button type="button" data-unlock-level="6">Unlock Level 6</button>
+          </article>
+        </div>
+
+        <p
+          id="levelMessage"
+          class="message"
+          role="status"
+          aria-live="polite"
+        >
+  
+        </p>
+
+        <hr>
+
+        <h3>Available Tasks</h3>
+        <div id="tasksList">
+          <p class="muted">Log in to load available tasks.</p>
+        </div>
+
+        <h3>Submit Task Proof</h3>
+
+        <form id="submissionForm">
+          <label for="taskSelect">Choose a task</label>
+          <select id="taskSelect" required>
+            <option value="">Choose a task</option>
+          </select>
+
+          <label for="proofUrl">Proof URL</label>
+          <input
+            type="url"
+            id="proofUrl"
+            placeholder="https://example.com/your-proof"
+            required
+          >
+
+          <button type="submit" id="submitProofBtn">Submit Proof</button>
+
+          <p
+            id="submissionMessage"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <section id="submissionsView" class="panel hidden">
+        <h3>My Submissions</h3>
+        <div id="submissionsList"></div>
+      </section>
+
+      <section id="earningsView" class="panel hidden">
+        <h3>My Earnings</h3>
+        <p>
+          Total recorded earnings:
+          KSh <strong id="earningsTotal">0.00</strong>
+        </p>
+        <div id="earningsList"></div>
+      </section>
+
+      <section id="withdrawView" class="panel hidden">
+        <h3>Request Withdrawal</h3>
+        <p class="muted">
+          Requests require secure server-side validation and administrator approval.
+        </p>
+
+        <form id="withdrawForm">
+          <label for="withdrawAmount">Amount (KSh)</label>
+          <input
+            type="number"
+            id="withdrawAmount"
+            min="1"
+            step="1"
+            required
+          >
+
+          <label for="withdrawPhone">M-Pesa Phone Number</label>
+          <input
+            type="tel"
+            id="withdrawPhone"
+            placeholder="+254712345678"
+            required
+          >
+
+          <button type="submit" id="withdrawSubmitBtn">
+            Submit Withdrawal Request
+          </button>
+
+          <p
+            id="withdrawMessage"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
